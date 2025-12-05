@@ -1,0 +1,338 @@
+
+:root {
+  --black: #151515;
+  --green: #4ee1a0;
+  --dark: #242424;
+  --gray: #d9d9d9;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--black);
+  color: var(--white);
+  line-height: 1.5;
+}
+
+.container {
+  width: 90%;
+  margin: 0 auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3 {
+  letter-spacing: 1px;
+}
+
+/* BOTONES */
+.btn-primary {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 12px 24px;
+  background: var(--green);
+  color: var(--black);
+  font-weight: bold;
+  border: none;
+}
+
+.btn-outline {
+  border: 1px solid var(--green);
+  padding: 8px 16px;
+}
+.header {
+  padding: 1.5rem 0;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero {
+  padding: 3rem 0;
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero p {
+  color: var(--gray);
+  margin: 1rem 0;
+}
+a:hover {
+  color: var(--green);
+}
+
+.btn-primary:hover {
+  opacity: 0.8;
+}
+
+.btn-outline:hover {
+  background: var(--green);
+  color: var(--black);
+}
+@media (min-width: 768px) {
+  .skills ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+/* =========================
+   SKILLS
+========================= */
+
+.skills {
+  margin-top: 4rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid var(--dark);
+}
+
+.skills ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr; /* MOBILE FIRST */
+  gap: 2rem;
+  text-align: center;
+}
+
+.skills li strong {
+  display: block;
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.skills li span {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+@media (min-width: 768px) {
+  .skills ul {
+    grid-template-columns: repeat(3, 1fr);
+    text-align: left;
+  }
+}
+/* =========================
+   PROJECTS
+========================= */
+
+.projects {
+  margin-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.projects h2 {
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: 1fr; /* mobile first */
+  gap: 2rem;
+}
+
+.project {
+  border: 1px solid var(--dark);
+  padding: 1.5rem;
+  background: var(--black);
+}
+
+.project h3 {
+  margin-bottom: 0.5rem;
+}
+
+.project p {
+  color: var(--gray);
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.project-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* LINKS DE PROJECTS */
+.project-links a {
+  position: relative;
+  font-weight: bold;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.project-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.project-links a:hover::after {
+  transform: scaleX(1);
+}
+
+/* HOVER DE TARJETA */
+.project:hover {
+  border-color: var(--green);
+}
+@media (min-width: 768px) {
+  .projects {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* =========================
+   MICROANIMACIONES PRO
+========================= */
+
+/* SUAVIZAMOS TODO */
+a, button, .project {
+  transition: all 0.25s ease;
+}
+
+/* BOTONES */
+.btn-primary:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.btn-outline:hover {
+  background: var(--green);
+  color: var(--black);
+}
+
+/* PROJECT CARDS */
+.project:hover {
+  transform: translateY(-6px);
+}
+
+/* LINKS SUBRAYADOS SUAVES */
+.project-links a {
+  transition: color 0.2s ease;
+}
+
+.project-links a:hover {
+  color: var(--green);
+}
+
+/* FOCUS ACCESIBLE PARA TECLADO */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+/* =========================
+   CONTACT
+========================= */
+
+.contact {
+  margin-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.contact p {
+  color: var(--gray);
+  margin-bottom: 2rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--gray);
+  color: var(--white);
+  font-size: 1rem;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--gray);
+}
+
+.contact-form input:invalid,
+.contact-form textarea:invalid {
+  border-bottom-color: red;
+}
+
+.contact-form input:valid,
+.contact-form textarea:valid {
+  border-bottom-color: var(--green);
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-bottom-width: 2px;
+}
+.project img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+}
+.project img {
+  transition: transform 0.3s ease;
+}
+
+.project:hover img {
+  transform: scale(1.05);
+}
+.hero-img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-top: 2rem;
+  border: 3px solid var(--green);
+}
+@media (min-width: 768px) {
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .hero-img {
+    width: 220px;
+    height: 220px;
+    margin-top: 0;
+  }
+}

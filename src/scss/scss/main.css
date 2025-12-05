@@ -1,0 +1,112 @@
+:root {
+  --black: #151515;
+  --accent: #4EE1A0;
+  --dark: #242424;
+  --muted: #d9d9d9;
+  --white: #ffffff;
+  --ff-heading: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ff-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-xl: 2.25rem;
+  --fs-l: 1.75rem;
+  --fs-m: 1.125rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--ff-body);
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header / Nav */
+.site-header {
+  padding: 1rem;
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+/* Hero */
+.hero {
+  padding: 2rem 1rem;
+  text-align: center;
+}
+.hero .hero-title {
+  font-size: var(--fs-xl);
+  letter-spacing: 0.15em;
+}
+.hero .hero-sub {
+  margin-top: 0.75rem;
+  color: var(--dark);
+}
+.hero .btn {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+/* Cards grid for projects */
+.project-list {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+/* Contact form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Buttons */
+.btn {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--black);
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: var(--black);
+  border-color: transparent;
+}
+
+/* Hover / focus states (important) */
+a.btn:hover, button.btn:hover {
+  transform: translateY(-2px);
+  transition: transform 0.15s ease;
+}
+
+a.btn:focus, button.btn:focus, input:focus, textarea:focus {
+  outline: 3px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  outline-offset: 3px;
+}
+
+/* Larger screens (desktop) */
+@media (min-width: 768px) {
+  .hero {
+    text-align: left;
+    padding: 4rem;
+  }
+  .project-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .project-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}/*# sourceMappingURL=main.css.map */
